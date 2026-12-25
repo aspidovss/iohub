@@ -1,0 +1,4 @@
+/*!
+Analysis, decompilation and reverse engineering of application code, including with AI tools, are prohibited.
+*/
+function e(e){if(e[n(386)]<14||e[0]!==85||e[1]!==251)return null;let t=t=>e[t]|e[t+1]<<8;return{key:e[2],status:e[3],maxValue:t(4),minValue:t(6)&32767,currentValue:t(8),stroke:t(10),maxStroke:t(12)}}var t={KEYS:1,LIGHTING:2,MACROS:4,CALIBRATION:5,ALL:255};function n(e,t){return e-=386,r()[e]}function r(){let e=[`length`];return r=function(){return e},r()}function i(e,t){let n=[0];for(let t=e.min;t<=e.max;t+=e.step)n.push(t);let r=t!==null&&!n.includes(t)?t:null;return r!==null&&n.push(r),n.sort((e,t)=>e-t).map(e=>({value:e,currentOnly:e===r}))}export{t as n,e as r,i as t};

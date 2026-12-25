@@ -123,7 +123,13 @@ function Find-Saved([string]$name) {
   return $null
 }
 
-$cssName = [regex]::Match($head, 'href="[^"]*?(index[^"/"]+\.css)"').Groups[1].Value
+# Имя файла стилей привязано к слову index только в ранних сборках производителя: с 0.8.20
+# стили называются случайным именем (rHTeCzRd.css). Поэтому сначала ищем подключение
+# stylesheet — оно надёжнее имени, — а слово index оставляем запасным путём для старых дампов.
+$cssName = ([regex]::Match($head, '<link[^>]*rel="stylesheet"[^>]*href="[^"]*?([\w.\-]+\.css)"').Groups[1].Value)
+if (-not $cssName) {
+  $cssName = ([regex]::Match($head, 'href="[^"]*?(index[^"/"]+\.css)"').Groups[1].Value)
+}
 $jsName = [regex]::Match($head, '(?:src|href)="[^"]*?(index[^"/"]+\.js)[^"]*"').Groups[1].Value
 if (-not $cssName -or -not $jsName) {
   throw "В сохранённой странице не найдены главный модуль или стили: js=«$jsName» css=«$cssName»."
@@ -182,7 +188,9 @@ function Add-Refs([string]$t) {
   $found += [regex]::Matches($t, '(?:\.\./)*((?:assets|devices)/[A-Za-z0-9_.\-/]+\.(?:js|css|svg|json|png|woff2))') |
     ForEach-Object { $_.Groups[1].Value }
   # Файлы, которые собираются назвать по маске имя-хеш.js, но путь к которым собран из частей.
-  $found += [regex]::Matches($t, '(?<![A-Za-z0-9_\-])([A-Za-z0-9_\-]+-[A-Za-z0-9_\-]{6,10}\.js)') |
+  # Модули поздней загрузки бывают с коротким случайным именем (DCOG-vzQ.js), не подходящим
+# под маску «имя-хеш», поэтому их добавляют ссылки modulepreload из шапки страницы.
+$found += [regex]::Matches($t, '(?<![A-Za-z0-9_\-])([A-Za-z0-9_\-]+-[A-Za-z0-9_\-]{6,10}\.js)') |
     ForEach-Object { 'assets/' + $_.Groups[1].Value }
   $found += [regex]::Matches($t, '([A-Za-z0-9_\-]+\.woff2)') | ForEach-Object { 'assets/' + $_.Groups[1].Value }
   foreach ($f in $found) {

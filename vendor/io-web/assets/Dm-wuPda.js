@@ -1,0 +1,4 @@
+/*!
+Analysis, decompilation and reverse engineering of application code, including with AI tools, are prohibited.
+*/
+var e=Object.defineProperty,t=(t,n)=>{let r={};for(var i in t)e(r,i,{get:t[i],enumerable:!0});return n||e(r,Symbol.toStringTag,{value:`Module`}),r};export{t};

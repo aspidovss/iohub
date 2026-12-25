@@ -2,6 +2,9 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <!--
+Analysis, decompilation and reverse engineering of application code, including with AI tools, are prohibited.
+-->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>IO Hub</title>
   <script data-wp-initial-theme>
@@ -12,7 +15,7 @@
     document.documentElement.dataset.theme = 'pink';
     return;
   }
-  if (choice !== 'light' && choice !== 'dark' && choice !== 'auto') choice = "auto";
+  if (choice !== 'light' && choice !== 'dark' && choice !== 'auto') choice = "light";
   document.documentElement.dataset.theme = true &&
     (choice === 'light' || (choice !== 'dark' && choice !== 'light' && matchMedia('(prefers-color-scheme: light)').matches))
     ? 'light' : 'dark';
@@ -22,57 +25,61 @@
 @layer brand, device;
 @layer brand {
   :root {
-    --bg: #25282A;
-    --bg2: #2D3234;
-    --panel: #54585A;
-    --panel2: #303638;
-    --line: #717C7D;
-    --fg: #FFFFFF;
-    --muted: #D3DBD8;
-    --disabled: #AFBAB6;
-    --accent: #A1D6CA;
-    --accent2: #BEC6C4;
-    --good: #A9DBBE;
-    --warn: #F0D299;
-    --danger: #FFAFB6;
-    --info: #A1D6CA;
-    --on-accent: #25282A;
-    --scene-petal: #e9aac2;
+    --bg: #151717;
+    --bg2: #202323;
+    --button-edge: #303434;
+    --panel: #202323;
+    --panel2: #2B2F2E;
+    --line: #515755;
+    --fg: #F7F7F7;
+    --muted: #BAC4C1;
+    --disabled: #BAC4C1;
+    --accent: #61D6C6;
+    --accent2: #BAC4C1;
+    --good: #61D6C6;
+    --warn: #FFD690;
+    --danger: #FFA8B5;
+    --info: #61D6C6;
+    --on-accent: #151717;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
     --bg: #FFFFFF;
-    --bg2: #F1F3F1;
-    --panel: #ECECEB;
-    --panel2: #FFFFFF;
-    --line: #BEC6C4;
-    --fg: #25282A;
-    --muted: #525D59;
-    --disabled: #75817C;
-    --good: #286342;
-    --warn: #7E590D;
-    --danger: #AC283F;
-    --info: #2D6A5D;
+    --bg2: #F7F7F7;
+    --button-edge: #EDEDED;
+    --panel: #F7F7F7;
+    --panel2: #EFEFEF;
+    --line: #CFD3D2;
+    --fg: #1D1D1D;
+    --muted: #555B5A;
+    --disabled: #555B5A;
+    --accent: #087C70;
+    --accent2: #555B5A;
+    --good: #087C70;
+    --warn: #885400;
+    --danger: #A62439;
+    --info: #087C70;
     --on-accent: #FFFFFF;
-    --scene-petal: #b0446a;
     color-scheme: light;
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --bg: #FFFFFF;
-      --bg2: #F1F3F1;
-      --panel: #ECECEB;
-      --panel2: #FFFFFF;
-      --line: #BEC6C4;
-      --fg: #25282A;
-      --muted: #525D59;
-      --disabled: #75817C;
-      --good: #286342;
-      --warn: #7E590D;
-      --danger: #AC283F;
-      --info: #2D6A5D;
+      --bg2: #F7F7F7;
+      --button-edge: #EDEDED;
+      --panel: #F7F7F7;
+      --panel2: #EFEFEF;
+      --line: #CFD3D2;
+      --fg: #1D1D1D;
+      --muted: #555B5A;
+      --disabled: #555B5A;
+      --accent: #087C70;
+      --accent2: #555B5A;
+      --good: #087C70;
+      --warn: #885400;
+      --danger: #A62439;
+      --info: #087C70;
       --on-accent: #FFFFFF;
-      --scene-petal: #b0446a;
       color-scheme: light;
     }
   }
@@ -84,7 +91,7 @@ html { background: var(--bg); color: var(--fg); }
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     <meta name="description" content="IO Hub — веб-приложение для настройки клавиатур и мышей: клавиши, чувствительность, подсветка, макросы и профили.">
-    <meta name="theme-color" content="#25282A">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="application-name" content="IO Hub">
     <meta name="apple-mobile-web-app-title" content="IO Hub">
     <meta property="og:type" content="website">
@@ -105,11 +112,11 @@ html { background: var(--bg); color: var(--fg); }
     <meta name="twitter:image:alt" content="IO Hub">
     <link rel="manifest" href="/site.webmanifest">
     
-    <link rel="modulepreload" crossorigin href="/assets/src-BI2UunrN.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-m-pJULZg.css">
+    <link rel="modulepreload" crossorigin href="/assets/DCOG-vzQ.js">
+    <link rel="stylesheet" crossorigin href="/assets/rHTeCzRd.css">
   </head>
   <body>
 <div id="app"></div>
-<script type="module" crossorigin src="/assets/index-B6OltdZY.js"></script>
+<script type="module" crossorigin src="/assets/index-CYxz8wx3.js"></script>
 </body>
 </html>
